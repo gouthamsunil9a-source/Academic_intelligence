@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="description" content="StudentIQ academic performance dashboard and AI assistant">
+  <title>StudentIQ · Student Performance Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/studentiq-mark.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/analytics.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/students.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/reports.js') }}" defer></script>
+</head>
+<body data-page="{{ page }}">
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="/" data-nav aria-label="StudentIQ dashboard">
+      <img src="{{ url_for('static', filename='images/studentiq-mark.svg') }}" alt="" class="brand-mark">
+      <span class="brand-copy">
+        <strong>Student<span>IQ</span></strong>
+        <small>ACADEMIC INTELLIGENCE</small>
+      </span>
+    </a>
+
+    <div class="workspace-switcher">
+      <span class="workspace-avatar">S</span>
+      <span class="workspace-copy"><strong>Student workspace</strong><small>Academic overview</small></span>
+      <i data-lucide="chevrons-up-down" class="icon-sm"></i>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">WORKSPACE</span>
+      <nav class="primary-nav">
+        <a href="/" data-nav data-route="/" class="nav-link" data-page-link="dashboard" aria-label="Dashboard" title="Dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="/chat" data-nav data-route="/chat" class="nav-link" data-page-link="chat" aria-label="AI Chat Assistant" title="AI Chat Assistant"><i data-lucide="sparkles"></i><span>AI Chat Assistant</span><span class="nav-ai-tag">AI</span></a>
+        <a href="/students" data-nav data-route="/students" class="nav-link" data-page-link="students" aria-label="Student Records" title="Student Records"><i data-lucide="users-round"></i><span>Student Records</span></a>
+        <a href="/analytics" data-nav data-route="/analytics" class="nav-link" data-page-link="analytics" aria-label="Class Analytics" title="Class Analytics"><i data-lucide="chart-no-axes-combined"></i><span>Class Analytics</span></a>
+        <a href="/reports" data-nav data-route="/reports" class="nav-link" data-page-link="reports" aria-label="Performance Reports" title="Performance Reports"><i data-lucide="file-chart-column-increasing"></i><span>Performance Reports</span></a>
+      </nav>
+    </div>
+
+    <div class="sidebar-insight">
+      <div class="insight-icon"><i data-lucide="lightbulb"></i></div>
+      <div><strong>Find the signal</strong><p>Ask StudentIQ about your class data.</p></div>
+      <a href="/chat" data-nav aria-label="Open AI assistant"><i data-lucide="arrow-up-right"></i></a>
+    </div>
+
+    <div class="nav-group nav-secondary-group">
+      <span class="nav-label">SUPPORT</span>
+      <nav class="primary-nav">
+        <a href="/about" data-nav data-route="/about" class="nav-link" data-page-link="about" aria-label="About Project" title="About Project"><i data-lucide="info"></i><span>About Project</span></a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="service-health-card">
+        <div class="service-health-heading"><span>LOCAL SERVICES</span><span class="health-overall" id="health-overall">Checking</span></div>
+        <div class="service-row" data-health="ollama_connected"><span class="status-dot"></span><span>Ollama</span><span class="service-state">Checking</span></div>
+        <div class="service-row" data-health="embedding_model"><span class="status-dot"></span><span>Embeddings</span><span class="service-state">Checking</span></div>
+        <div class="service-row" data-health="chat_model"><span class="status-dot"></span><span>Chat model</span><span class="service-state">Checking</span></div>
+      </div>
+      <a class="profile-row" href="/about" data-nav>
+        <span class="profile-avatar">A</span>
+        <span class="profile-copy"><strong>Academic Admin</strong><small>Workspace owner</small></span>
+        <i data-lucide="more-horizontal" class="icon-sm"></i>
+      </a>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-button mobile-menu-button" id="mobile-menu-button" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <button class="icon-button collapse-button" id="sidebar-collapse" aria-label="Collapse sidebar"><i data-lucide="panel-left-close"></i></button>
+        <div class="breadcrumb"><span>StudentIQ</span><i data-lucide="chevron-right"></i><strong id="breadcrumb-current">Dashboard</strong></div>
+      </div>
+      <div class="topbar-actions">
+        <span class="today-label" id="today-label"></span>
+        <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle dark mode"><i data-lucide="moon"></i></button>
+        <a class="topbar-avatar" href="/about" data-nav aria-label="Account">A</a>
+      </div>
+    </header>
+
+    <div class="page-content" id="page-content">
+      {% block content %}{% endblock %}
+    </div>
+    <footer class="app-footer"><span>StudentIQ</span><span>Smarter Insights. Better Student Performance.</span><span id="footer-year"></span></footer>
+  </main>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

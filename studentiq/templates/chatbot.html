@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-view chat-page-view" data-page-view="chat">
+  <div class="chat-page-heading">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span>STUDENTIQ ASSISTANT</div><h1>Ask. Explore. Understand.</h1><p>Your student records, made conversational.</p></div>
+    <button class="button button-secondary" id="clear-chat"><i data-lucide="rotate-ccw"></i> Clear conversation</button>
+  </div>
+  <div class="chat-shell">
+    <div class="chat-scroll-area" id="chat-scroll-area">
+      <div class="chat-welcome" id="chat-welcome">
+        <div class="welcome-orbit"><div class="ai-avatar ai-avatar-large"><i data-lucide="sparkles"></i></div><span class="orbit-dot orbit-dot-one"></span><span class="orbit-dot orbit-dot-two"></span></div>
+        <span class="welcome-kicker">YOUR ACADEMIC CO-PILOT</span>
+        <h2>Hello! Welcome to <span class="text-gradient">StudentIQ</span> <span class="wave">👋</span></h2>
+        <p>I'm your AI Student Performance Assistant. I can help you explore student marks, compare classes, identify top performers, and understand academic performance.</p>
+        <div class="suggestion-grid">
+          <button class="suggestion-card" data-question="Who scored the highest marks?"><span class="suggestion-icon violet-icon"><i data-lucide="trophy"></i></span><span>Who scored the highest marks?</span><i data-lucide="arrow-up-right" class="suggestion-arrow"></i></button>
+          <button class="suggestion-card" data-question="What is the average mark of Class A?"><span class="suggestion-icon blue-icon"><i data-lucide="chart-no-axes-combined"></i></span><span>What is the average mark of Class A?</span><i data-lucide="arrow-up-right" class="suggestion-arrow"></i></button>
+          <button class="suggestion-card" data-question="What is the total number of students?"><span class="suggestion-icon cyan-icon"><i data-lucide="users-round"></i></span><span>What is the total number of students?</span><i data-lucide="arrow-up-right" class="suggestion-arrow"></i></button>
+          <button class="suggestion-card" data-question="Show the top five students."><span class="suggestion-icon amber-icon"><i data-lucide="medal"></i></span><span>Show the top five students</span><i data-lucide="arrow-up-right" class="suggestion-arrow"></i></button>
+          <button class="suggestion-card" data-question="Compare Class A and Class B performance."><span class="suggestion-icon green-icon"><i data-lucide="scale"></i></span><span>Compare Class A and Class B</span><i data-lucide="arrow-up-right" class="suggestion-arrow"></i></button>
+          <button class="suggestion-card" data-question="Show students who scored above 80."><span class="suggestion-icon rose-icon"><i data-lucide="arrow-up"></i></span><span>Which students scored above 80?</span><i data-lucide="arrow-up-right" class="suggestion-arrow"></i></button>
+          <button class="suggestion-card" data-question="Show all students in Class B."><span class="suggestion-icon blue-icon"><i data-lucide="list"></i></span><span>Show all students in Class B</span><i data-lucide="arrow-up-right" class="suggestion-arrow"></i></button>
+          <button class="suggestion-card" data-question="What are Rahul's marks?"><span class="suggestion-icon violet-icon"><i data-lucide="user-round-search"></i></span><span>What are Rahul's marks?</span><i data-lucide="arrow-up-right" class="suggestion-arrow"></i></button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    </div>
+    <form class="chat-composer" id="chat-form">
+      <label class="sr-only" for="chat-input">Ask about student performance</label>
+      <textarea id="chat-input" rows="1" placeholder="Ask anything about student performance..." maxlength="2000"></textarea>
+      <div class="composer-footer"><span class="composer-hint"><i data-lucide="shield-check"></i> Answers grounded in your student records</span><div class="composer-actions"><span class="key-hint">Enter to send · Shift + Enter for a new line</span><button class="send-button" id="send-button" type="submit" aria-label="Send message"><i data-lucide="arrow-up"></i></button></div></div>
+    </form>
+  </div>
+  <p class="chat-disclaimer">StudentIQ can make mistakes. Verify important information against the original records.</p>
+</section>
+{% endblock %}

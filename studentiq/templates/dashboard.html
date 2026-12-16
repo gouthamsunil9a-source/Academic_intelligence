@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-view" data-page-view="dashboard">
+  <div class="page-heading dashboard-heading">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-line"></span>YOUR ACADEMIC OVERVIEW</div>
+      <h1>Good morning! Welcome to <span class="text-gradient">StudentIQ</span></h1>
+      <p>Monitor student performance and discover meaningful academic insights.</p>
+    </div>
+    <a href="/reports" data-nav class="button button-secondary"><i data-lucide="file-down"></i> View reports</a>
+  </div>
+
+  <div class="stats-grid" id="dashboard-stats">
+    <article class="stat-card skeleton-card"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-number"></div></article>
+    <article class="stat-card skeleton-card"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-number"></div></article>
+    <article class="stat-card skeleton-card"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-number"></div></article>
+    <article class="stat-card skeleton-card"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-number"></div></article>
+  </div>
+
+  <div class="section-heading">
+    <div><h2>Performance at a glance</h2><p>A clear view of how your students are progressing.</p></div>
+    <span class="live-pill"><span></span> LIVE FROM YOUR CSV DATA</span>
+  </div>
+  <div class="dashboard-chart-grid">
+    <article class="panel chart-panel chart-wide">
+      <div class="panel-heading"><div><h3>Class performance</h3><p>Average marks by class</p></div><span class="chart-icon blue-icon"><i data-lucide="chart-column"></i></span></div>
+      <div class="chart-wrap chart-wrap-medium"><canvas id="class-comparison-chart" aria-label="Average marks by class"></canvas></div>
+    </article>
+    <article class="panel chart-panel">
+      <div class="panel-heading"><div><h3>Class distribution</h3><p>Students across both classes</p></div><span class="chart-icon violet-icon"><i data-lucide="pie-chart"></i></span></div>
+      <div class="chart-wrap chart-wrap-medium"><canvas id="class-distribution-chart" aria-label="Student class distribution"></canvas></div>
+    </article>
+    <article class="panel chart-panel chart-wide">
+      <div class="panel-heading"><div><h3>Marks distribution</h3><p>Student count across score ranges</p></div><span class="chart-icon cyan-icon"><i data-lucide="chart-no-axes-column-increasing"></i></span></div>
+      <div class="chart-wrap chart-wrap-small"><canvas id="marks-distribution-chart" aria-label="Marks distribution"></canvas></div>
+    </article>
+    <article class="panel top-performers-panel">
+      <div class="panel-heading"><div><h3>Top performers</h3><p>Five highest marks</p></div><a href="/reports" data-nav class="text-link">View report <i data-lucide="arrow-right"></i></a></div>
+      <div id="dashboard-top-students" class="top-student-list"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+    </article>
+  </div>
+
+  <section class="assistant-promo">
+    <div class="promo-orb"><i data-lucide="sparkles"></i></div>
+    <div class="promo-copy"><span>MEET YOUR AI ASSISTANT</span><h2>Turn student data into your next great insight.</h2><p>Ask natural questions and get grounded answers from your class records.</p></div>
+    <a class="button button-light" href="/chat" data-nav>Start a conversation <i data-lucide="arrow-up-right"></i></a>
+    <div class="promo-decoration"></div>
+  </section>
+</section>
+{% endblock %}

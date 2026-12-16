@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-view" data-page-view="reports">
+  <div class="page-heading">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span>ACADEMIC REPORTING</div><h1>Performance reports</h1><p>A concise, data-backed summary of student achievement.</p></div>
+    <a class="button button-primary" href="/api/reports.csv"><i data-lucide="download"></i> Download CSV report</a>
+  </div>
+  <div class="report-summary-grid" id="report-summary-grid"></div>
+  <div class="analytics-grid report-grid">
+    <article class="panel chart-panel"><div class="panel-heading"><div><h3>Marks distribution</h3><p>All students grouped by mark range</p></div><span class="chart-icon cyan-icon"><i data-lucide="chart-no-axes-column-increasing"></i></span></div><div class="chart-wrap chart-wrap-medium"><canvas id="report-marks-chart"></canvas></div></article>
+    <article class="panel"><div class="panel-heading"><div><h3>Class comparison</h3><p>Average marks across classes</p></div><span class="chart-icon violet-icon"><i data-lucide="scale"></i></span></div><div id="report-class-comparison" class="comparison-list"></div></article>
+  </div>
+  <div class="report-tables-grid">
+    <article class="panel"><div class="panel-heading"><div><h3>Highest marks</h3><p>Top five student scores</p></div><span class="rank-tag rank-gold"><i data-lucide="arrow-up"></i> TOP 5</span></div><div id="report-highest" class="report-rank-list"></div></article>
+    <article class="panel"><div class="panel-heading"><div><h3>Lowest marks</h3><p>Five lowest recorded scores</p></div><span class="rank-tag rank-muted"><i data-lucide="arrow-down"></i> LOWEST 5</span></div><div id="report-lowest" class="report-rank-list"></div></article>
+  </div>
+</section>
+{% endblock %}

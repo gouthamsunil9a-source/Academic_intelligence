@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-view" data-page-view="analytics">
+  <div class="page-heading">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span>CLASS INSIGHTS</div><h1>Class analytics</h1><p>Explore the score profile and progress of each class.</p></div>
+    <div class="segmented-control" role="tablist" aria-label="Choose a class"><button class="segment-button active" data-class-tab="Class A" role="tab" aria-selected="true">Class A</button><button class="segment-button" data-class-tab="Class B" role="tab" aria-selected="false">Class B</button></div>
+  </div>
+  <div class="class-analytics-banner" id="class-analytics-banner"><div class="class-banner-art"><span> A </span></div><div><span class="banner-kicker">CLASS PROFILE</span><h2 id="analytics-class-title">Class A</h2><p id="analytics-class-subtitle">A focused view of students and marks.</p></div><div class="banner-student-count"><strong id="analytics-class-count">—</strong><span>students enrolled</span></div></div>
+  <div class="stats-grid stats-grid-three" id="class-analytics-stats">
+    <article class="stat-card skeleton-card"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-number"></div></article>
+    <article class="stat-card skeleton-card"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-number"></div></article>
+    <article class="stat-card skeleton-card"><div class="skeleton skeleton-icon"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-number"></div></article>
+  </div>
+  <div class="analytics-grid">
+    <article class="panel chart-panel"><div class="panel-heading"><div><h3>Marks distribution</h3><p>Student count by score band</p></div><span class="chart-icon blue-icon"><i data-lucide="chart-column"></i></span></div><div class="chart-wrap chart-wrap-medium"><canvas id="class-marks-chart"></canvas></div></article>
+    <article class="panel"><div class="panel-heading"><div><h3>Top performers</h3><p>Highest marks in this class</p></div><span class="chart-icon amber-icon"><i data-lucide="trophy"></i></span></div><div id="class-top-students" class="top-student-list"></div></article>
+  </div>
+</section>
+{% endblock %}

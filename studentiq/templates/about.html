@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-view" data-page-view="about">
+  <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>ABOUT STUDENTIQ</div><h1>Smarter insights.<br><span class="text-gradient">Better student performance.</span></h1><p>A focused academic companion built around your student records.</p></div></div>
+  <div class="about-hero panel"><div class="about-mark"><img src="{{ url_for('static', filename='images/studentiq-mark.svg') }}" alt="StudentIQ"></div><div><span class="banner-kicker">A STUDENT PERFORMANCE ASSISTANT</span><h2>Bring your student data into focus.</h2><p>StudentIQ combines transparent academic analytics with a conversational assistant. Counts and marks-based calculations come directly from the CSV records; natural-language answers use local Ollama models and retrieved student data.</p><a href="/chat" data-nav class="button button-primary">Explore the assistant <i data-lucide="arrow-up-right"></i></a></div></div>
+  <div class="about-feature-grid">
+    <article class="panel feature-card"><span class="chart-icon blue-icon"><i data-lucide="database"></i></span><h3>Your records, your source of truth</h3><p>Student records are loaded from the two class CSV files in this project.</p></article>
+    <article class="panel feature-card"><span class="chart-icon violet-icon"><i data-lucide="calculator"></i></span><h3>Grounded calculations</h3><p>Totals, averages, rankings, and class comparisons are calculated from the source data.</p></article>
+    <article class="panel feature-card"><span class="chart-icon cyan-icon"><i data-lucide="lock-keyhole"></i></span><h3>Local AI services</h3><p>Conversational retrieval is powered by Ollama models configured on this machine.</p></article>
+  </div>
+  <div class="setup-note"><i data-lucide="circle-help"></i><p>Service availability is shown at the bottom of the sidebar. If Ollama is offline, data summaries and deterministic answers remain available.</p></div>
+</section>
+{% endblock %}
